@@ -1,12 +1,12 @@
+<a href="https://rivusglobal.github.io/micromanage-agents/"><img src="docs/assets/poster.webp" width="880" height="495" alt="The demo page zoomed into the worst offender: the same command run five times."></a>
+
+<img src="docs/assets/rivus-logo.svg" width="20" height="20" alt="Rivus logo" align="absmiddle"> [rivus.global](https://rivus.global)
+
 # micromanage-agents
 
 Find the time your agent wasted.
 
-## demo
-
-<a href="https://rivusglobal.github.io/micromanage-agents/"><img src="docs/assets/poster.webp" width="880" height="495" alt="The demo page zoomed into the worst offender: the same command run five times."></a>
-
-[Live demo](https://rivusglobal.github.io/micromanage-agents/) (hover, zoom, pin) · [MP4 of the animation](docs/assets/demo.mp4)
+[Live demo with four example sessions](https://rivusglobal.github.io/micromanage-agents/) (hover, zoom, pin, full screen) · [MP4, 21 s, 60 fps](docs/assets/demo.mp4)
 
 [![A 21 second demo: the headline number, the timeline, a zoom on the worst offender, and the minutes left to fix.](docs/assets/demo.gif)](https://rivusglobal.github.io/micromanage-agents/)
 
