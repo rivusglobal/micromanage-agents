@@ -4,11 +4,11 @@ Find the time your agent wasted.
 
 ## demo
 
-<a href="https://rivusglobal.github.io/micromanage-agents/"><img src="docs/assets/poster.webp" width="880" height="656" alt="The demo page zoomed into the worst offender: the same command run five times."></a>
+<a href="https://rivusglobal.github.io/micromanage-agents/"><img src="docs/assets/poster.webp" width="880" height="495" alt="The demo page zoomed into the worst offender: the same command run five times."></a>
 
 [Live demo](https://rivusglobal.github.io/micromanage-agents/) (hover, zoom, pin) · [MP4 of the animation](docs/assets/demo.mp4)
 
-[![A 19 second demo: the headline number, the timeline, a zoom on the worst offender, and the minutes left to fix.](docs/assets/demo.gif)](https://rivusglobal.github.io/micromanage-agents/)
+[![A 21 second demo: the headline number, the timeline, a zoom on the worst offender, and the minutes left to fix.](docs/assets/demo.gif)](https://rivusglobal.github.io/micromanage-agents/)
 
 micromanage-agents (formerly agent-timeline) reads the log of a Claude Code, Codex CLI or OpenCode session and draws where the time went. Editing, tests, polling, git, subagents and the time the agent sat waiting for you each get a lane. You get one HTML file you can zoom and hover, plus a ranked list of what to change. It runs on your machine and sends nothing anywhere.
 
