@@ -15,7 +15,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from front_page import front_page
+from make_gallery import build_gallery
 from PIL import Image
 from playwright.sync_api import Page, sync_playwright
 
@@ -44,7 +44,6 @@ def build_pages() -> Path:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "make_showcase.py"), str(SHOWCASE)], check=True)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "make_sample.py"), str(ROOT / "examples" / "sample-session.jsonl")], check=True)
     subprocess.run([sys.executable, str(TOOL), str(SESSION), "--out", str(DOCS / "demo.html")], check=True)
-    (DOCS / "index.html").write_text(front_page((DOCS / "demo.html").read_text()), encoding="utf-8")
     return DOCS / "demo.html"
 
 
@@ -265,6 +264,7 @@ def main() -> None:
         browser = p.chromium.launch(channel="chrome")
         url = page_path.resolve().as_uri()
         if "--video-only" not in sys.argv:
+            build_gallery(browser)
             stills(browser, url)
             social(browser, *page_numbers(browser, url))
         with tempfile.TemporaryDirectory() as d:
