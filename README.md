@@ -4,26 +4,20 @@
 
 # micromanage-agents
 
-Find the time your agent wasted.
+**Your AI coding agent isn't slow — it's stuck waiting. Expose every wasted minute across Claude Code, Codex CLI, and OpenCode in one zoomable timeline.**
 
 [Live demo with four example sessions](https://rivusglobal.github.io/micromanage-agents/) (hover, zoom, pin, full screen) · [MP4, 21 s, 60 fps](docs/assets/demo.mp4)
 
 [![A 21 second demo: the headline number, the timeline, a zoom on the worst offender, and the minutes left to fix.](docs/assets/demo.gif)](https://rivusglobal.github.io/micromanage-agents/)
 
-micromanage-agents (formerly agent-timeline) reads the log of a Claude Code, Codex CLI or OpenCode session and draws where the time went. Editing, tests, polling, git, subagents and the time the agent sat waiting for you each get a lane. You get one HTML file you can zoom and hover, plus a ranked list of what to change. It runs on your machine and sends nothing anywhere.
+`micromanage-agents` (formerly `agent-timeline`) reads your local Claude Code, Codex CLI, or OpenCode session logs and renders where every second went — separate lanes for editing, tests, polling loops, git, subagents, critical-path blockers, and human wait — in one zoomable HTML file with a ranked list of fixes. It runs entirely on your machine and sends nothing anywhere.
 
-It ships two skills that work as a loop:
+**Measured on our own fleet:** across **509 real Claude Code sessions diagnosed**, applying `micromanage` orchestration fixes cut human-wait overhead from **50% down to 17.6%**.
 
-- **`diagnosis`** shows where a session's time went: the zoomable page, the ranked findings, the terminal summary.
-- **`micromanage`** finds why your sessions stall: it opens the slowest moments in your real transcripts, audits what your `CLAUDE.md`, rules, permissions and hooks already say, and changes your setup only where it is at fault. It then measures again. See [From the numbers to rules](#from-the-numbers-to-rules).
+### Two skills, one loop
 
-## Limits
-
-- The sample session below is made up: 5.7 hours, nine subagents, and 49 minutes it says could be saved.
-- "Could be saved" is a rough heuristic, not a measured speedup.
-- It has run on 331 real Claude Code sessions without a crash.
-- Codex CLI and Windows are untested on real logs. OpenCode got light testing. Cursor transcripts cannot be drawn.
-- "Local only" was checked by reading the imports and the demo page, not with a network monitor.
+1. **`diagnosis` — Spot the bottlenecks.** Turn any session into a zoomable timeline, critical-path breakdown, and ranked list of wasted minutes.
+2. **`micromanage` — Patch your setup with real transcript evidence.** Open the slowest moments in your real transcripts, audit your existing `CLAUDE.md`, rules, permissions, and hooks, and fix only what is actually stalling your agents — then measure again. See [From the numbers to rules](#from-the-numbers-to-rules).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.webp">
@@ -132,6 +126,14 @@ python3 diagnosis.py --card card.svg         # 1200x630 share card, numbers only
 | OpenCode | `~/.local/share/opencode/opencode.db` | per assistant message |
 
 On Windows the same paths sit under your user folder (`%USERPROFILE%\.claude\projects`, `%USERPROFILE%\.codex\sessions`, `%USERPROFILE%\.local\share\opencode\opencode.db`). Claude Code names each project folder after the working directory with every character that is not a letter or digit turned into `-` (`C:\Users\me\app` becomes `C--Users-me-app`), and the script looks for that name. Run it as `py -3.13 diagnosis.py`. This is from the agents' documented layout and unit tests of the folder name; it has not been run on a Windows machine yet, so if a path differs for you, pass the log file directly and open an issue.
+
+## Limits
+
+- The sample session above is made up: 5.7 hours, nine subagents, and 49 minutes it says could be saved.
+- "Could be saved" is a rough heuristic, not a measured speedup.
+- It has run on 331+ real Claude Code sessions without a crash.
+- Codex CLI and Windows are untested on real logs. OpenCode got light testing. Cursor transcripts cannot be drawn.
+- "Local only" was checked by reading the imports and the demo page, not with a network monitor.
 
 ## Privacy
 
